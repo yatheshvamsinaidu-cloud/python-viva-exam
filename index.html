@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raghu Engineering College | CTPS with Python - Viva Voce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @keyframes pulseRed {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.78; transform: scale(1.03); }
+    }
+    .timer-danger {
+      animation: pulseRed 1s infinite;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- ===================== SCREEN 1: REGISTRATION / ENTRY ===================== -->
+  <main id="screen-register" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <!-- Academic Header Banner -->
+      <div class="bg-gradient-to-r from-[#0f294a] via-[#163a6b] to-[#1d4e89] px-6 py-7 sm:px-8 text-white">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-lg tracking-tight">
+            REC
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-blue-200">Autonomous • Visakhapatnam</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Raghu Engineering College</h1>
+          </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-white/15">
+          <h2 class="text-lg sm:text-xl font-bold text-white">Computational Thinking and Problem Solving with Python</h2>
+          <p class="text-sm text-blue-100 mt-0.5 font-medium">Viva Voce Online Examination</p>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Exam Rules Card -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Examination Instructions</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold shrink-0">1</span>
+              <span><strong>25 unique MCQs</strong> randomly assigned from a 100-question bank.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold shrink-0">2</span>
+              <span><strong>10 minutes</strong> strict countdown timer. Auto-submits at 00:00.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+              <span><strong>1 mark each</strong> (Total: 25 marks). No negative marking.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold shrink-0">4</span>
+              <span>Pass threshold is <strong>40% (10 / 25 marks)</strong>.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Student Details Form -->
+        <form id="register-form" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Student Name <span class="text-red-500">*</span></label>
+              <input id="student-name" type="text" required placeholder="e.g., Sai Kiran Reddy"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition" />
+            </div>
+            <div>
+              <label for="roll-number" class="block text-sm font-semibold text-slate-700 mb-1.5">Roll Number <span class="text-red-500">*</span></label>
+              <input id="roll-number" type="text" required placeholder="e.g., 23981A0501"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="branch-section" class="block text-sm font-semibold text-slate-700 mb-1.5">Branch and Section <span class="text-red-500">*</span></label>
+              <input id="branch-section" type="text" required placeholder="e.g., CSE - A"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition" />
+            </div>
+            <div>
+              <label for="study-year" class="block text-sm font-semibold text-slate-700 mb-1.5">Year <span class="text-red-500">*</span></label>
+              <select id="study-year" required
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition">
+                <option value="">Select Year</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="form-error" class="hidden text-sm text-red-600 font-medium bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            Please fill in all required student details before starting the exam.
+          </p>
+
+          <button id="start-btn" type="submit" disabled
+            class="w-full py-3.5 px-6 rounded-xl font-bold text-white bg-[#163a6b] hover:bg-[#0f294a] disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed shadow-md transition flex items-center justify-center gap-2 text-base">
+            <span>Start Exam</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== SCREEN 2: EXAM INTERFACE ===================== -->
+  <section id="screen-exam" class="hidden flex-1 flex flex-col">
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-[#0f294a] text-white shadow-md border-b border-blue-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold truncate">Raghu Engineering College | CTPS with Python (Viva Voce)</h1>
+          <p id="exam-student-info" class="text-xs text-blue-200 truncate">Roll No • Student Name</p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div id="timer-badge" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/15 border border-white/25 font-mono font-bold text-base sm:text-lg tracking-wider transition-colors">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <span id="timer-display">10:00</span>
+          </div>
+          <button id="header-submit-btn" type="button"
+            class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow transition">
+            Submit Exam
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Exam Grid -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-4 gap-6 flex-1">
+      <!-- Question Panel -->
+      <div class="lg:col-span-3 flex flex-col gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 flex-1 flex flex-col">
+          <!-- Question Meta -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="q-counter" class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold">
+                Question 1 of 25
+              </span>
+              <span id="q-section" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">
+                Section
+              </span>
+            </div>
+            <span class="text-xs font-semibold text-slate-500">1 Mark • Single Choice</span>
+          </div>
+
+          <!-- Question Text & Code -->
+          <div class="mt-5">
+            <h2 id="q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></h2>
+            <pre id="q-code" class="hidden mt-4 bg-slate-900 text-slate-100 rounded-xl p-4 text-xs sm:text-sm overflow-x-auto border border-slate-800 shadow-inner"><code></code></pre>
+          </div>
+
+          <!-- Options -->
+          <div id="q-options" class="mt-6 space-y-3"></div>
+
+          <!-- Action Controls -->
+          <div class="mt-auto pt-7 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+            <div class="flex items-center gap-2">
+              <button id="prev-btn" type="button"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-semibold text-slate-700 transition">
+                ← Previous
+              </button>
+              <button id="clear-btn" type="button"
+                class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-sm font-semibold text-amber-800 transition">
+                Clear Response
+              </button>
+            </div>
+            <button id="next-btn" type="button"
+              class="px-5 py-2.5 rounded-xl bg-[#163a6b] hover:bg-[#0f294a] text-white text-sm font-bold shadow-sm transition">
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Sidebar / Palette -->
+      <aside class="lg:col-span-1">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-20">
+          <h3 class="text-sm font-bold text-slate-800 mb-3">Question Palette</h3>
+          <div id="q-palette" class="grid grid-cols-5 gap-2"></div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Answered</span>
+              <span id="stat-answered" class="font-bold text-slate-800">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Unanswered</span>
+              <span id="stat-unanswered" class="font-bold text-slate-800">25</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded border-2 border-blue-600 bg-blue-100 inline-block"></span> Current Question
+            </div>
+          </div>
+
+          <button id="sidebar-submit-btn" type="button"
+            class="mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+            Submit Exam
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 3: RESULT & REVIEW ===================== -->
+  <section id="screen-result" class="hidden flex-1 py-8 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <!-- Result Summary Card -->
+      <div class="print-card bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+        <div class="bg-[#0f294a] text-white px-6 py-6 sm:px-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-blue-200">Raghu Engineering College • Viva Voce Result Slip</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Computational Thinking and Problem Solving with Python</h1>
+          </div>
+          <div id="res-status-badge" class="px-4 py-1.5 rounded-full text-sm font-extrabold uppercase tracking-wide bg-emerald-500 text-white">
+            PASS
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Student Metadata Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm">
+            <div><span class="text-slate-500 block text-xs">Student Name</span><strong id="res-name" class="text-slate-900"></strong></div>
+            <div><span class="text-slate-500 block text-xs">Roll Number</span><strong id="res-roll" class="text-slate-900"></strong></div>
+            <div><span class="text-slate-500 block text-xs">Branch & Section</span><strong id="res-branch" class="text-slate-900"></strong></div>
+            <div><span class="text-slate-500 block text-xs">Year</span><strong id="res-year" class="text-slate-900"></strong></div>
+            <div><span class="text-slate-500 block text-xs">Date & Time</span><strong id="res-date" class="text-slate-900"></strong></div>
+            <div><span class="text-slate-500 block text-xs">Time Taken</span><strong id="res-time" class="text-slate-900"></strong></div>
+          </div>
+
+          <!-- KPI Score Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="rounded-xl border border-blue-200 bg-blue-50 p-4 text-center">
+              <p class="text-xs font-semibold text-blue-700 uppercase">Score</p>
+              <p id="res-score" class="text-2xl font-extrabold text-blue-900 mt-1">0 / 25</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
+              <p class="text-xs font-semibold text-slate-600 uppercase">Percentage</p>
+              <p id="res-percent" class="text-2xl font-extrabold text-slate-900 mt-1">0%</p>
+            </div>
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center">
+              <p class="text-xs font-semibold text-emerald-700 uppercase">Correct</p>
+              <p id="res-correct" class="text-2xl font-extrabold text-emerald-800 mt-1">0</p>
+            </div>
+            <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-center">
+              <p class="text-xs font-semibold text-red-700 uppercase">Wrong</p>
+              <p id="res-wrong" class="text-2xl font-extrabold text-red-800 mt-1">0</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
+              <p class="text-xs font-semibold text-slate-600 uppercase">Unanswered</p>
+              <p id="res-unanswered" class="text-2xl font-extrabold text-slate-700 mt-1">0</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="no-print flex flex-wrap items-center gap-3 pt-2">
+            <button id="download-csv-btn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-[#163a6b] hover:bg-[#0f294a] text-white text-sm font-bold shadow-sm transition">
+              Download Result (CSV)
+            </button>
+            <button id="print-btn" type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-bold transition">
+              Print Result Slip
+            </button>
+            <button id="new-attempt-btn" type="button"
+              class="sm:ml-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+              Take New Attempt
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Question-by-Question Review -->
+      <div class="print-card bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Detailed Question-by-Question Review</h2>
+        <div id="review-list" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CUSTOM SUBMIT CONFIRMATION MODAL ===================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Submit Examination?</h3>
+      <p id="confirm-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="cancel-submit-btn" type="button"
+          class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition">
+          Return to Exam
+        </button>
+        <button id="confirm-submit-btn" type="button"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+          Yes, Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Complete 100-Question Python Programming Bank (13 Sections)
+     * with restored {} options (Q42 B, Q50 B, Q56 C, Q64 C) and verified answer keys.
+     */
+    const QUESTION_BANK = [
+      // Section 1: Data Types (Q1–Q8)
+      { id: 1, section: "Data Types", q: "Which of the following is a valid Python data type?", options: { A: "Integer", B: "Float", C: "String", D: "All of the above" }, ans: "D" },
+      { id: 2, section: "Data Types", q: "What is the output of type(10)?", options: { A: "float", B: "int", C: "str", D: "bool" }, ans: "B" },
+      { id: 3, section: "Data Types", q: "Which data type is used to store True or False values?", options: { A: "int", B: "str", C: "bool", D: "float" }, ans: "C" },
+      { id: 4, section: "Data Types", q: "What is the output of type(10.5)?", options: { A: "int", B: "float", C: "double", D: "decimal" }, ans: "B" },
+      { id: 5, section: "Data Types", q: "Which of the following is an immutable data type?", options: { A: "List", B: "Dictionary", C: "Set", D: "Tuple" }, ans: "D" },
+      { id: 6, section: "Data Types", q: 'What is the output of int("25")?', options: { A: '"25"', B: "25", C: "25.0", D: "Error" }, ans: "B" },
+      { id: 7, section: "Data Types", q: "Which function is used to identify the data type of a variable?", options: { A: "typeof()", B: "datatype()", C: "type()", D: "identify()" }, ans: "C" },
+      { id: 8, section: "Data Types", q: "What is the output of bool(0)?", options: { A: "True", B: "False", C: "0", D: "Error" }, ans: "B" },
+
+      // Section 2: Basic Functions (Q9–Q15)
+      { id: 9, section: "Basic Functions", q: "Which function is used to display output in Python?", options: { A: "input()", B: "print()", C: "display()", D: "output()" }, ans: "B" },
+      { id: 10, section: "Basic Functions", q: "Which function is used to accept input from the user?", options: { A: "scan()", B: "get()", C: "input()", D: "read()" }, ans: "C" },
+      { id: 11, section: "Basic Functions", q: "What is the output of abs(-15)?", options: { A: "-15", B: "15", C: "0", D: "Error" }, ans: "B" },
+      { id: 12, section: "Basic Functions", q: "What is the output of max(10, 20, 30)?", options: { A: "10", B: "20", C: "30", D: "60" }, ans: "C" },
+      { id: 13, section: "Basic Functions", q: "Which function returns the length of a sequence?", options: { A: "count()", B: "size()", C: "len()", D: "length()" }, ans: "C" },
+      { id: 14, section: "Basic Functions", q: "What is the output of round(10.678, 2)?", options: { A: "10.67", B: "10.68", C: "10.6", D: "11" }, ans: "B" },
+      { id: 15, section: "Basic Functions", q: "Which function converts a value into a string?", options: { A: "int()", B: "float()", C: "str()", D: "bool()" }, ans: "C" },
+
+      // Section 3: Control Statements (Q16–Q24)
+      { id: 16, section: "Control Statements", q: "Which statement is used to make decisions in Python?", options: { A: "for", B: "if", C: "while", D: "break" }, ans: "B" },
+      { id: 17, section: "Control Statements", q: "Which keyword is used to check multiple conditions?", options: { A: "elseif", B: "elif", C: "else if", D: "switch" }, ans: "B" },
+      { id: 18, section: "Control Statements", q: "What is the output of the following code?", code: 'x = 10\nif x > 5:\n    print("Yes")\nelse:\n    print("No")', options: { A: "Yes", B: "No", C: "10", D: "Error" }, ans: "A" },
+      { id: 19, section: "Control Statements", q: "Which loop is used to iterate over a sequence?", options: { A: "if", B: "for", C: "switch", D: "break" }, ans: "B" },
+      { id: 20, section: "Control Statements", q: "What is the output of the following code?", code: "for i in range(3):\n    print(i)", options: { A: "1 2 3", B: "0 1 2", C: "0 1 2 3", D: "3 2 1" }, ans: "B" },
+      { id: 21, section: "Control Statements", q: "Which statement terminates a loop immediately?", options: { A: "continue", B: "pass", C: "break", D: "exit" }, ans: "C" },
+      { id: 22, section: "Control Statements", q: "Which statement skips the current iteration?", options: { A: "break", B: "continue", C: "pass", D: "return" }, ans: "B" },
+      { id: 23, section: "Control Statements", q: "What is the output of list(range(2, 8, 2))?", options: { A: "[2, 4, 6]", B: "[2, 4, 6, 8]", C: "[1, 3, 5, 7]", D: "[2, 8]" }, ans: "A" },
+      { id: 24, section: "Control Statements", q: "Which keyword is used as a placeholder for an empty code block?", options: { A: "skip", B: "empty", C: "pass", D: "null" }, ans: "C" },
+
+      // Section 4: Functions (Q25–Q33)
+      { id: 25, section: "Functions", q: "Which keyword is used to define a function in Python?", options: { A: "function", B: "define", C: "def", D: "fun" }, ans: "C" },
+      { id: 26, section: "Functions", q: "What is the purpose of the return statement?", options: { A: "To display output", B: "To return a value from a function", C: "To define a variable", D: "To stop a loop" }, ans: "B" },
+      { id: 27, section: "Functions", q: "What is the output of the following code?", code: "def add(a, b):\n    return a + b\n\nprint(add(5, 3))", options: { A: "5", B: "3", C: "8", D: "15" }, ans: "C" },
+      { id: 28, section: "Functions", q: "Which of the following is a default argument?", options: { A: "def add(a, b=10):", B: "def add(a, b):", C: "def add():", D: "def add(a=, b):" }, ans: "A" },
+      { id: 29, section: "Functions", q: "What does *args represent in a function?", options: { A: "Keyword arguments", B: "Variable number of positional arguments", C: "Default arguments", D: "Global variables" }, ans: "B" },
+      { id: 30, section: "Functions", q: "What does **kwargs represent?", options: { A: "Variable number of keyword arguments", B: "Positional arguments", C: "Local variables", D: "Return values" }, ans: "A" },
+      { id: 31, section: "Functions", q: "A function calling itself is called:", options: { A: "Iteration", B: "Recursion", C: "Looping", D: "Inheritance" }, ans: "B" },
+      { id: 32, section: "Functions", q: "What is the output of the following code?", code: "def square(x):\n    return x * x\n\nprint(square(4))", options: { A: "4", B: "8", C: "16", D: "12" }, ans: "C" },
+      { id: 33, section: "Functions", q: "What is the output of a function that has no return statement?", options: { A: "0", B: "None", C: "False", D: "Error" }, ans: "B" },
+
+      // Section 5: Strings (Q34–Q41)
+      { id: 34, section: "Strings", q: "Which symbol is used to represent a string in Python?", options: { A: "Single quotes", B: "Double quotes", C: "Both A and B", D: "Curly brackets" }, ans: "C" },
+      { id: 35, section: "Strings", q: 'What is the output of "Python"[0]?', options: { A: "P", B: "y", C: "n", D: "Error" }, ans: "A" },
+      { id: 36, section: "Strings", q: "Which method converts a string into uppercase?", options: { A: "upper()", B: "uppercase()", C: "capital()", D: "up()" }, ans: "A" },
+      { id: 37, section: "Strings", q: 'What is the output of "Python".lower()?', options: { A: "PYTHON", B: "python", C: "Python", D: "Error" }, ans: "B" },
+      { id: 38, section: "Strings", q: "Which method removes leading and trailing whitespace?", options: { A: "remove()", B: "strip()", C: "delete()", D: "trim()" }, ans: "B" },
+      { id: 39, section: "Strings", q: 'What is the output of "Python".replace("P", "J")?', options: { A: "Python", B: "Jython", C: "JPython", D: "Error" }, ans: "B" },
+      { id: 40, section: "Strings", q: "Which operator is used for string concatenation?", options: { A: "*", B: "+", C: "-", D: "/" }, ans: "B" },
+      { id: 41, section: "Strings", q: "What is the output of the following code?", code: 's = "Python"\nprint(s[1:4])', options: { A: "Pyt", B: "yth", C: "tho", D: "ytho" }, ans: "B" },
+
+      // Section 6: Lists (Q42–Q49)
+      { id: 42, section: "Lists", q: "Which brackets are used to create a list?", options: { A: "()", B: "{}", C: "[]", D: "//" }, ans: "C" },
+      { id: 43, section: "Lists", q: "Are lists mutable in Python?", options: { A: "Yes", B: "No", C: "Sometimes", D: "None" }, ans: "A" },
+      { id: 44, section: "Lists", q: "Which method adds an element at the end of a list?", options: { A: "insert()", B: "append()", C: "add()", D: "extend()" }, ans: "B" },
+      { id: 45, section: "Lists", q: "What is the output of the following code?", code: "a = [10, 20, 30]\nprint(a[1])", options: { A: "10", B: "20", C: "30", D: "Error" }, ans: "B" },
+      { id: 46, section: "Lists", q: "Which method removes an element from a list by its value?", options: { A: "delete()", B: "remove()", C: "discard()", D: "clear()" }, ans: "B" },
+      { id: 47, section: "Lists", q: "What is the output of the following code?", code: "a = [1, 2, 3]\na.append(4)\nprint(a)", options: { A: "[1, 2, 3]", B: "[1, 2, 3, 4]", C: "[4, 1, 2, 3]", D: "Error" }, ans: "B" },
+      { id: 48, section: "Lists", q: "Which method sorts a list in ascending order by default?", options: { A: "arrange()", B: "order()", C: "sort()", D: "sortedlist()" }, ans: "C" },
+      { id: 49, section: "Lists", q: "What does list.pop() do by default?", options: { A: "Removes the first element", B: "Removes the last element and returns it", C: "Removes all elements", D: "Adds an element" }, ans: "B" },
+
+      // Section 7: Tuples (Q50–Q55)
+      { id: 50, section: "Tuples", q: "Which brackets are commonly used to create a tuple?", options: { A: "[]", B: "{}", C: "()", D: "//" }, ans: "C" },
+      { id: 51, section: "Tuples", q: "Are tuples mutable?", options: { A: "Yes", B: "No", C: "Sometimes", D: "Depends on size" }, ans: "B" },
+      { id: 52, section: "Tuples", q: "Which method returns the number of occurrences of an element in a tuple?", options: { A: "count()", B: "index()", C: "find()", D: "search()" }, ans: "A" },
+      { id: 53, section: "Tuples", q: "What is the output of the following code?", code: "t = (10, 20, 30)\nprint(t[0])", options: { A: "10", B: "20", C: "30", D: "Error" }, ans: "A" },
+      { id: 54, section: "Tuples", q: "How do you create a tuple with a single element?", options: { A: "(10)", B: "[10]", C: "(10,)", D: "{10}" }, ans: "C" },
+      { id: 55, section: "Tuples", q: "Which method returns the index of a specified element in a tuple?", options: { A: "count()", B: "index()", C: "find()", D: "position()" }, ans: "B" },
+
+      // Section 8: Sets (Q56–Q62)
+      { id: 56, section: "Sets", q: "Which symbol is used to create a set?", options: { A: "[]", B: "()", C: "{}", D: "Both A and B" }, ans: "C" },
+      { id: 57, section: "Sets", q: "Which of the following is a property of sets?", options: { A: "Allows duplicate elements", B: "Does not allow duplicate elements", C: "Supports indexing", D: "Always maintains insertion order" }, ans: "B" },
+      { id: 58, section: "Sets", q: "Which method adds an element to a set?", options: { A: "append()", B: "insert()", C: "add()", D: "extend()" }, ans: "C" },
+      { id: 59, section: "Sets", q: "What is the output of the following code?", code: "s = {1, 2, 2, 3}\nprint(len(s))", options: { A: "2", B: "3", C: "4", D: "Error" }, ans: "B" },
+      { id: 60, section: "Sets", q: "Which operator is used to perform set union?", options: { A: "&", B: "|", C: "-", D: "%" }, ans: "B" },
+      { id: 61, section: "Sets", q: "Which method removes an element without raising an error if it is absent?", options: { A: "remove()", B: "pop()", C: "discard()", D: "delete()" }, ans: "C" },
+      { id: 62, section: "Sets", q: "Which operator is used to perform set intersection?", options: { A: "|", B: "&", C: "+", D: "*" }, ans: "B" },
+
+      // Section 9: Dictionaries (Q63–Q70)
+      { id: 63, section: "Dictionaries", q: "Which data structure stores data in key-value pairs?", options: { A: "List", B: "Tuple", C: "Dictionary", D: "Set" }, ans: "C" },
+      { id: 64, section: "Dictionaries", q: "Which brackets are used to create a dictionary?", options: { A: "[]", B: "()", C: "{}", D: "//" }, ans: "C" },
+      { id: 65, section: "Dictionaries", q: "What is the output of the following code?", code: 'd = {"name": "Ravi", "age": 20}\nprint(d["name"])', options: { A: "Ravi", B: "name", C: "20", D: "Error" }, ans: "A" },
+      { id: 66, section: "Dictionaries", q: "Which method returns all keys of a dictionary?", options: { A: "values()", B: "items()", C: "keys()", D: "get()" }, ans: "C" },
+      { id: 67, section: "Dictionaries", q: "Which method returns all key-value pairs?", options: { A: "keys()", B: "values()", C: "items()", D: "pairs()" }, ans: "C" },
+      { id: 68, section: "Dictionaries", q: "What happens when an existing dictionary key is assigned a new value?", options: { A: "A new duplicate key is created", B: "The existing value is updated", C: "An error occurs", D: "The dictionary is deleted" }, ans: "B" },
+      { id: 69, section: "Dictionaries", q: "Which method safely retrieves a value without raising a KeyError when the key is missing?", options: { A: "get()", B: "find()", C: "search()", D: "fetch()" }, ans: "A" },
+      { id: 70, section: "Dictionaries", q: "What is the output of the following code?", code: 'd = {"a": 10, "b": 20}\nprint(len(d))', options: { A: "1", B: "2", C: "10", D: "20" }, ans: "B" },
+
+      // Section 10: Modules (Q71–Q76)
+      { id: 71, section: "Modules", q: "What is a module in Python?", options: { A: "A collection of Python statements and definitions in a file", B: "A loop", C: "A data type", D: "An operator" }, ans: "A" },
+      { id: 72, section: "Modules", q: "Which keyword is used to import a module?", options: { A: "include", B: "import", C: "using", D: "module" }, ans: "B" },
+      { id: 73, section: "Modules", q: "Which module provides mathematical functions?", options: { A: "random", B: "os", C: "math", D: "sys" }, ans: "C" },
+      { id: 74, section: "Modules", q: "What is the output of the following code?", code: "import math\nprint(math.sqrt(25))", options: { A: "25", B: "5", C: "5.0", D: "Error" }, ans: "C" },
+      { id: 75, section: "Modules", q: "Which module is used to generate random numbers?", options: { A: "math", B: "random", C: "os", D: "time" }, ans: "B" },
+      { id: 76, section: "Modules", q: "What is the purpose of the from ... import statement?", options: { A: "To create a file", B: "To import specific objects from a module", C: "To define a function", D: "To delete a module" }, ans: "B" },
+
+      // Section 11: Files and File Handling (Q77–Q85)
+      { id: 77, section: "Files and File Handling", q: "Which function is used to open a file in Python?", options: { A: "file()", B: "open()", C: "read()", D: "create()" }, ans: "B" },
+      { id: 78, section: "Files and File Handling", q: "Which mode is used to open a file for reading?", options: { A: "w", B: "a", C: "r", D: "x" }, ans: "C" },
+      { id: 79, section: "Files and File Handling", q: "Which mode is used to write data into a file?", options: { A: "r", B: "w", C: "a", D: "rb" }, ans: "B" },
+      { id: 80, section: "Files and File Handling", q: "Which mode is used to append data to an existing file?", options: { A: "r", B: "w", C: "a", D: "x" }, ans: "C" },
+      { id: 81, section: "Files and File Handling", q: "Which method reads the entire contents of a file?", options: { A: "read()", B: "readline()", C: "write()", D: "close()" }, ans: "A" },
+      { id: 82, section: "Files and File Handling", q: "Which method reads a single line from a file?", options: { A: "read()", B: "readline()", C: "readlines()", D: "write()" }, ans: "B" },
+      { id: 83, section: "Files and File Handling", q: "Which method writes data into a file?", options: { A: "read()", B: "input()", C: "write()", D: "print()" }, ans: "C" },
+      { id: 84, section: "Files and File Handling", q: "What is the purpose of the close() method?", options: { A: "To delete a file", B: "To close an opened file", C: "To rename a file", D: "To read a file" }, ans: "B" },
+      { id: 85, section: "Files and File Handling", q: "What is the advantage of using the with statement while handling files?", options: { A: "It automatically closes the file", B: "It deletes the file", C: "It changes the file name", D: "It converts the file into a list" }, ans: "A" },
+
+      // Section 12: Advanced File Handling (Q86–Q92)
+      { id: 86, section: "Advanced File Handling", q: "Which method reads all lines of a file into a list?", options: { A: "read()", B: "readline()", C: "readlines()", D: "writelines()" }, ans: "C" },
+      { id: 87, section: "Advanced File Handling", q: "Which mode opens a file in binary reading mode?", options: { A: "r", B: "rb", C: "wb", D: "ab" }, ans: "B" },
+      { id: 88, section: "Advanced File Handling", q: "What happens if a file is opened in write mode (w) and already exists?", options: { A: "Data is appended", B: "Existing content is truncated", C: "An error always occurs", D: "File remains unchanged" }, ans: "B" },
+      { id: 89, section: "Advanced File Handling", q: "Which method returns the current position of the file pointer?", options: { A: "seek()", B: "tell()", C: "position()", D: "pointer()" }, ans: "B" },
+      { id: 90, section: "Advanced File Handling", q: "Which method moves the file pointer to a specified position?", options: { A: "tell()", B: "move()", C: "seek()", D: "position()" }, ans: "C" },
+      { id: 91, section: "Advanced File Handling", q: "Which mode is used to create a new file and raises an error if it already exists?", options: { A: "r", B: "w", C: "a", D: "x" }, ans: "D" },
+      { id: 92, section: "Advanced File Handling", q: "Which file mode is used for reading and writing in binary format?", options: { A: "rb+", B: "r", C: "w", D: "a" }, ans: "A" },
+
+      // Section 13: Mixed Python Concepts (Q93–Q100)
+      { id: 93, section: "Mixed Python Concepts", q: "What is the output of the following code?", code: "x = [1, 2, 3]\ny = x\ny.append(4)\nprint(x)", options: { A: "[1, 2, 3]", B: "[1, 2, 3, 4]", C: "[4]", D: "Error" }, ans: "B" },
+      { id: 94, section: "Mixed Python Concepts", q: "What is the output of the following code?", code: "x = 10\ny = 3\nprint(x // y)", options: { A: "3.33", B: "3", C: "4", D: "1" }, ans: "B" },
+      { id: 95, section: "Mixed Python Concepts", q: "Which operator is used for exponentiation in Python?", options: { A: "^", B: "//", C: "**", D: "%" }, ans: "C" },
+      { id: 96, section: "Mixed Python Concepts", q: "What is the output of the following code?", code: 'print("Python" * 2)', options: { A: "Python2", B: "PythonPython", C: "Error", D: "2Python" }, ans: "B" },
+      { id: 97, section: "Mixed Python Concepts", q: "Which of the following is used to handle exceptions?", options: { A: "if-else", B: "try-except", C: "for-while", D: "def-return" }, ans: "B" },
+      { id: 98, section: "Mixed Python Concepts", q: "Which keyword is used to raise an exception manually?", options: { A: "throw", B: "exception", C: "raise", D: "error" }, ans: "C" },
+      { id: 99, section: "Mixed Python Concepts", q: "What is the output of the following code?", code: "a = [10, 20, 30]\nprint(a[-1])", options: { A: "10", B: "20", C: "30", D: "Error" }, ans: "C" },
+      { id: 100, section: "Mixed Python Concepts", q: "What is the output of the following code?", code: 'x = "10"\ny = 5\nprint(int(x) + y)', options: { A: "105", B: "15", C: "10", D: "Error" }, ans: "B" }
+    ];
+
+    const EXAM_DURATION_SEC = 10 * 60; // 10 minutes
+    const TOTAL_QUESTIONS = 25;
+
+    // Application State
+    let student = { name: "", roll: "", branch: "", year: "" };
+    let activeQuestions = [];
+    let responses = {}; // { index (0..24): "A"|"B"|"C"|"D" }
+    let currentIdx = 0;
+    let remainingSec = EXAM_DURATION_SEC;
+    let timerInterval = null;
+    let lastResult = null;
+
+    // DOM References
+    const screenRegister = document.getElementById("screen-register");
+    const screenExam = document.getElementById("screen-exam");
+    const screenResult = document.getElementById("screen-result");
+
+    const nameInput = document.getElementById("student-name");
+    const rollInput = document.getElementById("roll-number");
+    const branchInput = document.getElementById("branch-section");
+    const yearInput = document.getElementById("study-year");
+    const startBtn = document.getElementById("start-btn");
+    const formError = document.getElementById("form-error");
+
+    const timerDisplay = document.getElementById("timer-display");
+    const timerBadge = document.getElementById("timer-badge");
+    const qCounter = document.getElementById("q-counter");
+    const qSection = document.getElementById("q-section");
+    const qText = document.getElementById("q-text");
+    const qCode = document.getElementById("q-code");
+    const qOptions = document.getElementById("q-options");
+    const qPalette = document.getElementById("q-palette");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const clearBtn = document.getElementById("clear-btn");
+
+    const confirmModal = document.getElementById("confirm-modal");
+    const confirmText = document.getElementById("confirm-text");
+
+    // Helper: Fisher-Yates shuffle to pick 25 unique random questions
+    function getRandomQuestions(bank, count) {
+      const copy = bank.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = (sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    // Validate Registration Inputs
+    function validateForm() {
+      const valid =
+        nameInput.value.trim().length > 0 &&
+        rollInput.value.trim().length > 0 &&
+        branchInput.value.trim().length > 0 &&
+        yearInput.value.trim().length > 0;
+      startBtn.disabled = !valid;
+      if (valid) formError.classList.add("hidden");
+      return valid;
+    }
+
+    [nameInput, rollInput, branchInput, yearInput].forEach((el) => {
+      el.addEventListener("input", validateForm);
+      el.addEventListener("change", validateForm);
+    });
+
+    // Start Exam
+    document.getElementById("register-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!validateForm()) {
+        formError.classList.remove("hidden");
+        return;
+      }
+
+      student = {
+        name: nameInput.value.trim(),
+        roll: rollInput.value.trim().toUpperCase(),
+        branch: branchInput.value.trim().toUpperCase(),
+        year: yearInput.value
+      };
+
+      activeQuestions = getRandomQuestions(QUESTION_BANK, TOTAL_QUESTIONS);
+      responses = {};
+      currentIdx = 0;
+      remainingSec = EXAM_DURATION_SEC;
+
+      document.getElementById("exam-student-info").textContent =
+        `${student.roll} • ${student.name} (${student.branch}, ${student.year})`;
+
+      screenRegister.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenExam.classList.remove("hidden");
+
+      renderQuestion();
+      renderPalette();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Countdown Timer
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        remainingSec--;
+        updateTimerUI();
+        if (remainingSec <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(Math.max(0, remainingSec));
+      timerBadge.classList.remove("bg-white/15", "border-white/25", "bg-amber-500", "border-amber-300", "bg-red-600", "border-red-300", "timer-danger");
+
+      if (remainingSec < 60) {
+        timerBadge.classList.add("bg-red-600", "border-red-300", "timer-danger");
+      } else if (remainingSec < 120) {
+        timerBadge.classList.add("bg-amber-500", "border-amber-300");
+      } else {
+        timerBadge.classList.add("bg-white/15", "border-white/25");
+      }
+    }
+
+    // Render Current Question
+    function renderQuestion() {
+      const q = activeQuestions[currentIdx];
+      qCounter.textContent = `Question ${currentIdx + 1} of ${TOTAL_QUESTIONS}`;
+      qSection.textContent = q.section;
+      qText.textContent = `${currentIdx + 1}. ${q.q}`;
+
+      if (q.code) {
+        qCode.classList.remove("hidden");
+        qCode.querySelector("code").textContent = q.code;
+      } else {
+        qCode.classList.add("hidden");
+      }
+
+      const selected = responses[currentIdx];
+      qOptions.innerHTML = "";
+
+      ["A", "B", "C", "D"].forEach((key) => {
+        const isSelected = selected === key;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `w-full text-left flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border-2 transition ${
+          isSelected
+            ? "border-blue-600 bg-blue-50 text-blue-950 shadow-xs"
+            : "border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50 text-slate-800"
+        }`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0 border ${
+            isSelected
+              ? "bg-blue-600 text-white border-blue-600"
+              : "bg-slate-100 text-slate-700 border-slate-300"
+          }">${key}</span>
+          <span class="text-sm sm:text-base font-medium break-words">${escapeHtml(q.options[key])}</span>
+        `;
+        btn.addEventListener("click", () => {
+          responses[currentIdx] = key;
+          renderQuestion();
+          renderPalette();
+        });
+        qOptions.appendChild(btn);
+      });
+
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.textContent = currentIdx === TOTAL_QUESTIONS - 1 ? "Review / Submit" : "Next →";
+    }
+
+    // Render Navigation Palette
+    function renderPalette() {
+      qPalette.innerHTML = "";
+      let answeredCount = 0;
+
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const isAnswered = Boolean(responses[i]);
+        const isCurrent = i === currentIdx;
+        if (isAnswered) answeredCount++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = i + 1;
+
+        let classes = "h-9 rounded-lg text-xs font-bold transition flex items-center justify-center ";
+        if (isCurrent) {
+          classes += "ring-2 ring-blue-600 ring-offset-1 ";
+        }
+        if (isAnswered) {
+          classes += "bg-emerald-500 text-white hover:bg-emerald-600";
+        } else if (isCurrent) {
+          classes += "bg-blue-100 text-blue-900";
+        } else {
+          classes += "bg-slate-200 text-slate-700 hover:bg-slate-300";
+        }
+
+        btn.className = classes;
+        btn.addEventListener("click", () => {
+          currentIdx = i;
+          renderQuestion();
+          renderPalette();
+        });
+        qPalette.appendChild(btn);
+      }
+
+      document.getElementById("stat-answered").textContent = answeredCount;
+      document.getElementById("stat-unanswered").textContent = TOTAL_QUESTIONS - answeredCount;
+    }
+
+    // Navigation Handlers
+    prevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+        renderPalette();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIdx < TOTAL_QUESTIONS - 1) {
+        currentIdx++;
+        renderQuestion();
+        renderPalette();
+      } else {
+        openSubmitModal();
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      delete responses[currentIdx];
+      renderQuestion();
+      renderPalette();
+    });
+
+    // Submit Confirmation Modal
+    function openSubmitModal() {
+      const answered = Object.keys(responses).length;
+      const unanswered = TOTAL_QUESTIONS - answered;
+      confirmText.textContent =
+        unanswered > 0
+          ? `You have answered ${answered} out of ${TOTAL_QUESTIONS} questions. ${unanswered} question(s) are still unanswered. Are you sure you want to submit?`
+          : `You have answered all ${TOTAL_QUESTIONS} questions. Are you ready to submit your exam and view your result?`;
+      confirmModal.classList.remove("hidden");
+    }
+
+    document.getElementById("header-submit-btn").addEventListener("click", openSubmitModal);
+    document.getElementById("sidebar-submit-btn").addEventListener("click", openSubmitModal);
+    document.getElementById("cancel-submit-btn").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+    });
+    document.getElementById("confirm-submit-btn").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+      submitExam(false);
+    });
+
+    // Evaluate & Render Result Screen
+    function submitExam(autoSubmitted) {
+      clearInterval(timerInterval);
+      const timeTakenSec = EXAM_DURATION_SEC - Math.max(0, remainingSec);
+      const timestamp = new Date().toLocaleString();
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      const reviewRows = activeQuestions.map((q, idx) => {
+        const picked = responses[idx] || null;
+        const isCorrect = picked === q.ans;
+        if (!picked) unanswered++;
+        else if (isCorrect) correct++;
+        else wrong++;
+        return { num: idx + 1, q, picked, isCorrect };
+      });
+
+      const percent = Math.round((correct / TOTAL_QUESTIONS) * 100);
+      const passed = percent >= 40;
+
+      lastResult = { student, timestamp, timeTaken: formatTime(timeTakenSec), correct, wrong, unanswered, percent, passed, autoSubmitted, reviewRows };
+
+      document.getElementById("res-name").textContent = student.name;
+      document.getElementById("res-roll").textContent = student.roll;
+      document.getElementById("res-branch").textContent = student.branch;
+      document.getElementById("res-year").textContent = student.year;
+      document.getElementById("res-date").textContent = timestamp;
+      document.getElementById("res-time").textContent = `${formatTime(timeTakenSec)}${autoSubmitted ? " (Auto-submitted)" : ""}`;
+
+      document.getElementById("res-score").textContent = `${correct} / ${TOTAL_QUESTIONS}`;
+      document.getElementById("res-percent").textContent = `${percent}%`;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-unanswered").textContent = unanswered;
+
+      const badge = document.getElementById("res-status-badge");
+      badge.textContent = passed ? "PASS" : "FAIL";
+      badge.className = `px-4 py-1.5 rounded-full text-sm font-extrabold uppercase tracking-wide text-white ${
+        passed ? "bg-emerald-500" : "bg-red-500"
+      }`;
+
+      // Render Question-by-Question Review
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
+      reviewRows.forEach((row) => {
+        const card = document.createElement("div");
+        const borderClass = row.isCorrect
+          ? "border-emerald-200 bg-emerald-50/40"
+          : row.picked
+          ? "border-red-200 bg-red-50/40"
+          : "border-slate-200 bg-slate-50/70";
+        const statusTag = row.isCorrect
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Correct</span>'
+          : row.picked
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-xs font-bold">Wrong</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">Unanswered</span>';
+
+        card.className = `rounded-xl border p-4 ${borderClass}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-slate-600">Q${row.num} • ${escapeHtml(row.q.section)}</span>
+            ${statusTag}
+          </div>
+          <p class="text-sm font-semibold text-slate-900">${escapeHtml(row.q.q)}</p>
+          ${row.q.code ? `<pre class="mt-2 bg-slate-900 text-slate-100 rounded-lg p-3 text-xs overflow-x-auto"><code>${escapeHtml(row.q.code)}</code></pre>` : ""}
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+            <p><span class="text-slate-500">Your Answer:</span> <strong class="${row.isCorrect ? "text-emerald-700" : row.picked ? "text-red-700" : "text-slate-600"}">${row.picked ? `${row.picked}) ${escapeHtml(row.q.options[row.picked])}` : "Not Attempted"}</strong></p>
+            <p><span class="text-slate-500">Correct Answer:</span> <strong class="text-emerald-700">${row.q.ans}) ${escapeHtml(row.q.options[row.q.ans])}</strong></p>
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+
+      screenExam.classList.add("hidden");
+      screenResult.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Download Result as CSV
+    document.getElementById("download-csv-btn").addEventListener("click", () => {
+      if (!lastResult) return;
+      const lines = [
+        ["Raghu Engineering College - CTPS with Python Viva Voce Result"],
+        ["Student Name", lastResult.student.name],
+        ["Roll Number", lastResult.student.roll],
+        ["Branch & Section", lastResult.student.branch],
+        ["Year", lastResult.student.year],
+        ["Date & Time", lastResult.timestamp],
+        ["Time Taken", lastResult.timeTaken],
+        ["Score", `${lastResult.correct}/${TOTAL_QUESTIONS}`],
+        ["Percentage", `${lastResult.percent}%`],
+        ["Result", lastResult.passed ? "PASS" : "FAIL"],
+        [],
+        ["Q#", "Section", "Question", "Selected", "Correct", "Status"]
+      ];
+      lastResult.reviewRows.forEach((r) => {
+        lines.push([
+          r.num,
+          r.q.section,
+          r.q.q,
+          r.picked ? `${r.picked}: ${r.q.options[r.picked]}` : "Unanswered",
+          `${r.q.ans}: ${r.q.options[r.q.ans]}`,
+          r.isCorrect ? "Correct" : r.picked ? "Wrong" : "Unanswered"
+        ]);
+      });
+
+      const csv = lines
+        .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${lastResult.student.roll}_CTPS_Python_Result.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Print Result Slip
+    document.getElementById("print-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Take New Attempt
+    document.getElementById("new-attempt-btn").addEventListener("click", () => {
+      screenResult.classList.add("hidden");
+      screenRegister.classList.remove("hidden");
+      nameInput.value = "";
+      rollInput.value = "";
+      branchInput.value = "";
+      yearInput.value = "";
+      validateForm();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
